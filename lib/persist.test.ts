@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { decodeEnvelope, encodeEnvelope, isRecord, isStringArray, listCodec, valueCodec } from "./persist";
+import {
+  decodeEnvelope,
+  encodeEnvelope,
+  isRecord,
+  isStringArray,
+  listCodec,
+  valueCodec,
+} from "./persist";
 
 const isNum = (v: unknown): v is number => typeof v === "number";
 

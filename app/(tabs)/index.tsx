@@ -1,7 +1,14 @@
 import { useMemo, useState } from "react";
 import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { allTags, filterArtworks, knownFavorites, SAMPLE_ARTWORKS, toggleFavorite, type Artwork } from "../../lib/gallery";
+import {
+  allTags,
+  filterArtworks,
+  knownFavorites,
+  SAMPLE_ARTWORKS,
+  toggleFavorite,
+  type Artwork,
+} from "../../lib/gallery";
 import { isStringArray, valueCodec } from "../../lib/persist";
 import { usePersistentState } from "../../lib/usePersistentState";
 
@@ -12,8 +19,16 @@ const boolCodec = valueCodec((v: unknown): v is boolean => typeof v === "boolean
 export default function GalleryScreen() {
   const [query, setQuery] = useState("");
   const [tag, setTag] = useState<string | null>(null);
-  const [favoriteIds, setFavoriteIds] = usePersistentState<string[]>("gallery.favorites.v1", [], idsCodec);
-  const [favoritesOnly, setFavoritesOnly] = usePersistentState("gallery.favoritesOnly.v1", false, boolCodec);
+  const [favoriteIds, setFavoriteIds] = usePersistentState<string[]>(
+    "gallery.favorites.v1",
+    [],
+    idsCodec,
+  );
+  const [favoritesOnly, setFavoritesOnly] = usePersistentState(
+    "gallery.favoritesOnly.v1",
+    false,
+    boolCodec,
+  );
   const favorites = useMemo(() => knownFavorites(favoriteIds, SAMPLE_ARTWORKS), [favoriteIds]);
 
   const artworks = useMemo(
@@ -37,9 +52,20 @@ export default function GalleryScreen() {
             accessibilityLabel="Search artworks"
           />
           <View style={styles.chips}>
-            <Chip label="All" a11yLabel="Show all tags" active={tag === null} onPress={() => setTag(null)} />
+            <Chip
+              label="All"
+              a11yLabel="Show all tags"
+              active={tag === null}
+              onPress={() => setTag(null)}
+            />
             {TAGS.map((t) => (
-              <Chip key={t} label={t} a11yLabel={`Filter by tag ${t}`} active={tag === t} onPress={() => setTag(tag === t ? null : t)} />
+              <Chip
+                key={t}
+                label={t}
+                a11yLabel={`Filter by tag ${t}`}
+                active={tag === t}
+                onPress={() => setTag(tag === t ? null : t)}
+              />
             ))}
           </View>
           <Chip
@@ -86,7 +112,11 @@ function ArtworkCard({
             onPress={onToggleFavorite}
             hitSlop={12}
             accessibilityRole="button"
-            accessibilityLabel={favorite ? `Remove ${artwork.title} from favorites` : `Add ${artwork.title} to favorites`}
+            accessibilityLabel={
+              favorite
+                ? `Remove ${artwork.title} from favorites`
+                : `Add ${artwork.title} to favorites`
+            }
             accessibilityState={{ selected: favorite }}
           >
             <Ionicons name={favorite ? "heart" : "heart-outline"} size={24} color="#E84393" />
@@ -139,12 +169,25 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  chip: { alignSelf: "flex-start", paddingHorizontal: 14, paddingVertical: 8, borderRadius: 16, backgroundColor: "#E3ECF7" },
+  chip: {
+    alignSelf: "flex-start",
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 16,
+    backgroundColor: "#E3ECF7",
+  },
   chipActive: { backgroundColor: "#4A90D9" },
   chipText: { color: "#2A5A8C", fontWeight: "500" },
   chipTextActive: { color: "#fff" },
   empty: { textAlign: "center", color: "#777", marginTop: 32 },
-  card: { backgroundColor: "#fff", borderRadius: 12, marginHorizontal: 16, marginBottom: 12, overflow: "hidden", elevation: 2 },
+  card: {
+    backgroundColor: "#fff",
+    borderRadius: 12,
+    marginHorizontal: 16,
+    marginBottom: 12,
+    overflow: "hidden",
+    elevation: 2,
+  },
   swatch: { height: 120, justifyContent: "flex-end", alignItems: "flex-end" },
   swatchAccent: { width: 90, height: 90, borderTopLeftRadius: 90 },
   cardBody: { padding: 14, gap: 4 },
