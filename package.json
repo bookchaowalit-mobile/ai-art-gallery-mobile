@@ -52,8 +52,7 @@
     },
     "@expo/cli@0.24.24": {
       "minimatch": "11.0.31",
-      "glob": "14.0.7",
-      "tar": "8.2.3"
+      "glob": "14.0.7"
     },
     "@expo/fingerprint@0.13.4": {
       "minimatch": "11.0.31",
