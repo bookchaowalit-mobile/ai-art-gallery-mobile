@@ -19,3 +19,8 @@ ios/
 android/
 
 coverage/
+
+# environment files
+.env
+.env.*
+!.env.example

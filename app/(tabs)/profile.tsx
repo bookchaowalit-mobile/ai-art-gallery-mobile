@@ -15,9 +15,8 @@ export default function ProfileScreen() {
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>About</Text>
         <Text style={styles.sectionText}>
-          Full-stack developer specializing in TypeScript, React, Node.js, and
-          cloud infrastructure. Building 101 portfolio projects across tools,
-          business apps, and content platforms.
+          Full-stack developer specializing in TypeScript, React, Node.js, and cloud infrastructure.
+          Building 101 portfolio projects across tools, business apps, and content platforms.
         </Text>
       </View>
 
