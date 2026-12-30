@@ -51,15 +51,15 @@
       "semver": "^7.8.6"
     },
     "@expo/cli@0.24.24": {
-      "minimatch": "11.0.10",
+      "minimatch": "11.0.31",
       "glob": "14.0.7"
     },
     "@expo/fingerprint@0.13.4": {
-      "minimatch": "11.0.10",
+      "minimatch": "11.0.31",
       "glob": "14.0.7"
     },
     "@expo/metro-config@0.20.18": {
-      "minimatch": "11.0.10",
+      "minimatch": "11.0.31",
       "glob": "14.0.7"
     },
     "@expo/config@11.0.13": {
