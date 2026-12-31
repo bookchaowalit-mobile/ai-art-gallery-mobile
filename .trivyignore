@@ -1,2 +1,2 @@
 # Reviewed Trivy exceptions (HIGH/CRITICAL with a fix only). Reason per ID; see osv-scanner.toml.
-# Reviewed 2026-10-22; re-check on the next Expo SDK upgrade or by 2027-01-22.
+# Reviewed 2026-12-31 with the Expo SDK 58 upgrade: none are needed.
