@@ -23,7 +23,6 @@
 
 ### P2
 - Sync with the web frontend's API once one exists.
-- Upgrade Expo SDK (clears remaining `npm audit` findings in Expo tooling).
 
 ## Done in this pass
 
@@ -58,3 +57,10 @@ Score: 7.5/10 (was 7/10) — edge-case hunt in `lib/gallery.ts`.
 - Bug: tags differing only by zero-width space, BOM, spacing or case produced duplicate chips; tags and search now go through `normalizeText` (NFKC, invisible chars stripped, trimmed, lowercase), which also makes decomposed accents searchable.
 - a11y: favourite toggle exposes `accessibilityState.selected`.
 - Verified: typecheck, lint, 19 vitest tests, Android `expo export`.
+
+## Done in this pass (Expo SDK 58)
+
+- Upgraded Expo SDK 53 to 58 (React Native 0.88, React 19.3, TypeScript 6). Node 22.13 or newer is needed.
+- Removed the SDK 53 dependency overrides, `scripts/align-toolchain-exports.cjs` and all OSV exceptions.
+  Two overrides remain: `minimatch` 11 for `@expo/fingerprint` (advisories) and `react-dom` at the version of `react`.
+- Removed `@react-navigation/bottom-tabs` and `query-string`: Expo Router 58 does not use them.
