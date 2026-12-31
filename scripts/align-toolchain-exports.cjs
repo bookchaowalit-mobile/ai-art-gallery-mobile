@@ -69,5 +69,41 @@ for (const file of ["build/fork/getPathFromState.js", "build/fork/getPathFromSta
   );
 }
 
+// tar v8 takes the archive as an input and returns a promise, where v7 returned a writable stream.
+// It closes the input at the end marker of the archive, which would abort the pipeline when the source
+// has not ended yet. So give it only next(), then read the rest: the checksum covers the whole file.
+const npmFile = "build/src/utils/npm.js";
+replaceExport(
+  "@expo/cli",
+  npmFile,
+  "await pipeline(stream, transformStream, (0, _tar().extract)({\n        cwd,",
+  `await pipeline(stream, transformStream, async (source)=>{
+        const chunks = source[Symbol.asyncIterator]();
+        const input = { [Symbol.asyncIterator]: ()=>({ next: ()=>chunks.next() }) };
+        await (0, _tar().extract)({
+        input,
+        cwd,`,
+);
+replaceExport(
+  "@expo/cli",
+  npmFile,
+  "        strip: strip ?? 1\n    }, fileList));",
+  `        strip: strip ?? 1
+        }, fileList);
+        while (!(await chunks.next()).done);
+    });`,
+);
+
+// glob v15 has no streams. Its async iterator gives the same matches to the same for-await loops.
+for (const name of ["globMatchFunctorAllAsync", "globMatchFunctorFirstAsync"]) {
+  const start = `async function ${name}(globPattern, matchFunctor, options) {\n    const globStream = glob_1.glob.`;
+  replaceExport(
+    "expo-modules-autolinking",
+    "build/fileUtils.js",
+    `${start}stream(`,
+    `${start}iterate(`,
+  );
+}
+
 // Validate every upstream marker before applying any changes.
 for (const [filename, content] of patches) fs.writeFileSync(filename, content);
