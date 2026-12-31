@@ -5,6 +5,8 @@
 # Fixed instead of ignored (2026-12-11): npm overrides move image-size to 2.0.3 (metro), query-string
 # to 9.5.1 (decode-uri-component 0.5.1), uuid to 14 (xcode) and glob to 14 (Expo CLI tooling);
 # scripts/align-toolchain-exports.cjs adapts metro and expo-router to the new exports on install.
+# Fixed instead of ignored (2026-12-31): npm overrides move tar to 8 (Expo CLI; the same script adapts its one
+# streaming call), glob to 15 and minimatch to 11.0.31, so the earlier tar 7 exceptions are gone.
 # The rest sit inside Expo SDK 53 / React Native 0.79 tooling and cannot move without an
 # SDK major bump (tracked in the canonical template bookchaowalit-mobile/community-hub-mobile docs/UPGRADE-PLAN.md). Re-check on the next SDK upgrade or expiry.
 
@@ -42,113 +44,3 @@ reason = "glob absolute ignore pattern bypassed when the root/cwd path contains 
 id = "GHSA-c859-jr93-m5j4"
 ignoreUntil = 2027-01-22
 reason = "minimatch.escape() output matches more or less than the literal; fixed only in minimatch 11. minimatch 9/10 sit in Expo CLI, metro-config, fingerprint and typescript-eslint, which match this repo's own fixed patterns, never user input."
-
-[[IgnoredVulns]]
-id = "GHSA-25mm-r35j-6hgm"
-ignoreUntil = 2027-01-22
-reason = "node-tar 7.5.24 (latest 7.x); this fix exists only in tar 8, a rewrite whose extract(opts, fileList) no longer returns a stream, which breaks @expo/cli 0.24 (SDK 53) template unpacking. Dev-only: @expo/cli unpacks npm template tarballs and Expo build downloads, not user input. Re-check on the next Expo SDK upgrade."
-
-[[IgnoredVulns]]
-id = "GHSA-343g-5v7x-x325"
-ignoreUntil = 2027-01-22
-reason = "node-tar 7.5.24 (latest 7.x); this fix exists only in tar 8, a rewrite whose extract(opts, fileList) no longer returns a stream, which breaks @expo/cli 0.24 (SDK 53) template unpacking. Dev-only: @expo/cli unpacks npm template tarballs and Expo build downloads, not user input. Re-check on the next Expo SDK upgrade."
-
-[[IgnoredVulns]]
-id = "GHSA-3wwj-8j6r-q339"
-ignoreUntil = 2027-01-22
-reason = "node-tar 7.5.24 (latest 7.x); this fix exists only in tar 8, a rewrite whose extract(opts, fileList) no longer returns a stream, which breaks @expo/cli 0.24 (SDK 53) template unpacking. Dev-only: @expo/cli unpacks npm template tarballs and Expo build downloads, not user input. Re-check on the next Expo SDK upgrade."
-
-[[IgnoredVulns]]
-id = "GHSA-4pf9-5fpx-xmr6"
-ignoreUntil = 2027-01-22
-reason = "node-tar 7.5.24 (latest 7.x); this fix exists only in tar 8, a rewrite whose extract(opts, fileList) no longer returns a stream, which breaks @expo/cli 0.24 (SDK 53) template unpacking. Dev-only: @expo/cli unpacks npm template tarballs and Expo build downloads, not user input. Re-check on the next Expo SDK upgrade."
-
-[[IgnoredVulns]]
-id = "GHSA-5qxq-cgm8-6j7r"
-ignoreUntil = 2027-01-22
-reason = "node-tar 7.5.24 (latest 7.x); this fix exists only in tar 8, a rewrite whose extract(opts, fileList) no longer returns a stream, which breaks @expo/cli 0.24 (SDK 53) template unpacking. Dev-only: @expo/cli unpacks npm template tarballs and Expo build downloads, not user input. Re-check on the next Expo SDK upgrade."
-
-[[IgnoredVulns]]
-id = "GHSA-6wwr-g865-f46r"
-ignoreUntil = 2027-01-22
-reason = "node-tar 7.5.24 (latest 7.x); this fix exists only in tar 8, a rewrite whose extract(opts, fileList) no longer returns a stream, which breaks @expo/cli 0.24 (SDK 53) template unpacking. Dev-only: @expo/cli unpacks npm template tarballs and Expo build downloads, not user input. Re-check on the next Expo SDK upgrade."
-
-[[IgnoredVulns]]
-id = "GHSA-72fp-85cc-g945"
-ignoreUntil = 2027-01-22
-reason = "node-tar 7.5.24 (latest 7.x); this fix exists only in tar 8, a rewrite whose extract(opts, fileList) no longer returns a stream, which breaks @expo/cli 0.24 (SDK 53) template unpacking. Dev-only: @expo/cli unpacks npm template tarballs and Expo build downloads, not user input. Re-check on the next Expo SDK upgrade."
-
-[[IgnoredVulns]]
-id = "GHSA-7c32-79xj-j3jp"
-ignoreUntil = 2027-01-22
-reason = "node-tar 7.5.24 (latest 7.x); this fix exists only in tar 8, a rewrite whose extract(opts, fileList) no longer returns a stream, which breaks @expo/cli 0.24 (SDK 53) template unpacking. Dev-only: @expo/cli unpacks npm template tarballs and Expo build downloads, not user input. Re-check on the next Expo SDK upgrade."
-
-[[IgnoredVulns]]
-id = "GHSA-9239-v992-p74f"
-ignoreUntil = 2027-01-22
-reason = "node-tar 7.5.24 (latest 7.x); this fix exists only in tar 8, a rewrite whose extract(opts, fileList) no longer returns a stream, which breaks @expo/cli 0.24 (SDK 53) template unpacking. Dev-only: @expo/cli unpacks npm template tarballs and Expo build downloads, not user input. Re-check on the next Expo SDK upgrade."
-
-[[IgnoredVulns]]
-id = "GHSA-98v3-7xjr-fg83"
-ignoreUntil = 2027-01-22
-reason = "node-tar 7.5.24 (latest 7.x); this fix exists only in tar 8, a rewrite whose extract(opts, fileList) no longer returns a stream, which breaks @expo/cli 0.24 (SDK 53) template unpacking. Dev-only: @expo/cli unpacks npm template tarballs and Expo build downloads, not user input. Re-check on the next Expo SDK upgrade."
-
-[[IgnoredVulns]]
-id = "GHSA-9hmx-4f52-v64x"
-ignoreUntil = 2027-01-22
-reason = "node-tar 7.5.24 (latest 7.x); this fix exists only in tar 8, a rewrite whose extract(opts, fileList) no longer returns a stream, which breaks @expo/cli 0.24 (SDK 53) template unpacking. Dev-only: @expo/cli unpacks npm template tarballs and Expo build downloads, not user input. Re-check on the next Expo SDK upgrade."
-
-[[IgnoredVulns]]
-id = "GHSA-ffhw-4r4q-5cwv"
-ignoreUntil = 2027-01-22
-reason = "node-tar 7.5.24 (latest 7.x); this fix exists only in tar 8, a rewrite whose extract(opts, fileList) no longer returns a stream, which breaks @expo/cli 0.24 (SDK 53) template unpacking. Dev-only: @expo/cli unpacks npm template tarballs and Expo build downloads, not user input. Re-check on the next Expo SDK upgrade."
-
-[[IgnoredVulns]]
-id = "GHSA-gvrf-jx37-rjv5"
-ignoreUntil = 2027-01-22
-reason = "node-tar 7.5.24 (latest 7.x); this fix exists only in tar 8, a rewrite whose extract(opts, fileList) no longer returns a stream, which breaks @expo/cli 0.24 (SDK 53) template unpacking. Dev-only: @expo/cli unpacks npm template tarballs and Expo build downloads, not user input. Re-check on the next Expo SDK upgrade."
-
-[[IgnoredVulns]]
-id = "GHSA-hqgx-p3r3-2cfg"
-ignoreUntil = 2027-01-22
-reason = "node-tar 7.5.24 (latest 7.x); this fix exists only in tar 8, a rewrite whose extract(opts, fileList) no longer returns a stream, which breaks @expo/cli 0.24 (SDK 53) template unpacking. Dev-only: @expo/cli unpacks npm template tarballs and Expo build downloads, not user input. Re-check on the next Expo SDK upgrade."
-
-[[IgnoredVulns]]
-id = "GHSA-jmj2-9c5q-vw73"
-ignoreUntil = 2027-01-22
-reason = "node-tar 7.5.24 (latest 7.x); this fix exists only in tar 8, a rewrite whose extract(opts, fileList) no longer returns a stream, which breaks @expo/cli 0.24 (SDK 53) template unpacking. Dev-only: @expo/cli unpacks npm template tarballs and Expo build downloads, not user input. Re-check on the next Expo SDK upgrade."
-
-[[IgnoredVulns]]
-id = "GHSA-mhqm-9wj8-w7r4"
-ignoreUntil = 2027-01-22
-reason = "node-tar 7.5.24 (latest 7.x); this fix exists only in tar 8, a rewrite whose extract(opts, fileList) no longer returns a stream, which breaks @expo/cli 0.24 (SDK 53) template unpacking. Dev-only: @expo/cli unpacks npm template tarballs and Expo build downloads, not user input. Re-check on the next Expo SDK upgrade."
-
-[[IgnoredVulns]]
-id = "GHSA-mpg7-vg3p-wc3m"
-ignoreUntil = 2027-01-22
-reason = "node-tar 7.5.24 (latest 7.x); this fix exists only in tar 8, a rewrite whose extract(opts, fileList) no longer returns a stream, which breaks @expo/cli 0.24 (SDK 53) template unpacking. Dev-only: @expo/cli unpacks npm template tarballs and Expo build downloads, not user input. Re-check on the next Expo SDK upgrade."
-
-[[IgnoredVulns]]
-id = "GHSA-p96f-8xj2-g85p"
-ignoreUntil = 2027-01-22
-reason = "node-tar 7.5.24 (latest 7.x); this fix exists only in tar 8, a rewrite whose extract(opts, fileList) no longer returns a stream, which breaks @expo/cli 0.24 (SDK 53) template unpacking. Dev-only: @expo/cli unpacks npm template tarballs and Expo build downloads, not user input. Re-check on the next Expo SDK upgrade."
-
-[[IgnoredVulns]]
-id = "GHSA-qv2w-fc3h-pm27"
-ignoreUntil = 2027-01-22
-reason = "node-tar 7.5.24 (latest 7.x); this fix exists only in tar 8, a rewrite whose extract(opts, fileList) no longer returns a stream, which breaks @expo/cli 0.24 (SDK 53) template unpacking. Dev-only: @expo/cli unpacks npm template tarballs and Expo build downloads, not user input. Re-check on the next Expo SDK upgrade."
-
-[[IgnoredVulns]]
-id = "GHSA-rgjp-p5j7-w36x"
-ignoreUntil = 2027-01-22
-reason = "node-tar 7.5.24 (latest 7.x); this fix exists only in tar 8, a rewrite whose extract(opts, fileList) no longer returns a stream, which breaks @expo/cli 0.24 (SDK 53) template unpacking. Dev-only: @expo/cli unpacks npm template tarballs and Expo build downloads, not user input. Re-check on the next Expo SDK upgrade."
-
-[[IgnoredVulns]]
-id = "GHSA-wpwg-r92p-fjjh"
-ignoreUntil = 2027-01-22
-reason = "node-tar 7.5.24 (latest 7.x); this fix exists only in tar 8, a rewrite whose extract(opts, fileList) no longer returns a stream, which breaks @expo/cli 0.24 (SDK 53) template unpacking. Dev-only: @expo/cli unpacks npm template tarballs and Expo build downloads, not user input. Re-check on the next Expo SDK upgrade."
-
-[[IgnoredVulns]]
-id = "GHSA-xm6h-2993-3ch9"
-ignoreUntil = 2027-01-22
-reason = "node-tar 7.5.24 (latest 7.x); this fix exists only in tar 8, a rewrite whose extract(opts, fileList) no longer returns a stream, which breaks @expo/cli 0.24 (SDK 53) template unpacking. Dev-only: @expo/cli unpacks npm template tarballs and Expo build downloads, not user input. Re-check on the next Expo SDK upgrade."

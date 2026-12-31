@@ -51,28 +51,29 @@
       "semver": "^7.8.6"
     },
     "@expo/cli@0.24.24": {
-      "minimatch": "11.0.10",
-      "glob": "14.0.7"
+      "tar": "8.2.3",
+      "minimatch": "11.0.31",
+      "glob": "15.0.20"
     },
     "@expo/fingerprint@0.13.4": {
-      "minimatch": "11.0.10",
-      "glob": "14.0.7"
+      "minimatch": "11.0.31",
+      "glob": "15.0.20"
     },
     "@expo/metro-config@0.20.18": {
-      "minimatch": "11.0.10",
-      "glob": "14.0.7"
+      "minimatch": "11.0.31",
+      "glob": "15.0.20"
     },
     "@expo/config@11.0.13": {
-      "glob": "14.0.7"
+      "glob": "15.0.20"
     },
     "@expo/config-plugins@10.1.2": {
-      "glob": "14.0.7"
+      "glob": "15.0.20"
     },
     "expo-modules-autolinking@2.1.15": {
-      "glob": "14.0.7"
+      "glob": "15.0.20"
     },
     "sucrase@3.35.0": {
-      "glob": "14.0.7"
+      "glob": "15.0.20"
     },
     "xcode@3.0.1": {
       "uuid": "14.0.0"

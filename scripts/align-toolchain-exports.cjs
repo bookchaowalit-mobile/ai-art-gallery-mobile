@@ -69,5 +69,13 @@ for (const file of ["build/fork/getPathFromState.js", "build/fork/getPathFromSta
   );
 }
 
+// tar v8 takes the archive as an input and returns a promise, where v7 returned a writable stream.
+replaceExport(
+  "@expo/cli",
+  "build/src/utils/npm.js",
+  "await pipeline(stream, transformStream, (0, _tar().extract)({\n        cwd,",
+  "await pipeline(stream, transformStream, (input)=>(0, _tar().extract)({\n        input,\n        cwd,",
+);
+
 // Validate every upstream marker before applying any changes.
 for (const [filename, content] of patches) fs.writeFileSync(filename, content);
