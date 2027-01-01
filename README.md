@@ -1,6 +1,6 @@
 # Ai Art Gallery — Mobile
 
-> **Template copy.** This repo is one of the name-substituted Expo SDK 53 / Expo Router
+> **Template copy.** This repo is one of the name-substituted Expo / Expo Router
 > template copies in `bookchaowalit-mobile`. The canonical template is
 > [`bookchaowalit-mobile/community-hub-mobile`](https://github.com/bookchaowalit-mobile/community-hub-mobile);
 > this copy keeps its own code (no shared package). Consolidation/archive is pending
@@ -13,7 +13,7 @@ Part of [Chaowalit Greepoke](https://bookchaowalit.com)'s 101 Portfolio Projects
 
 ## Tech Stack
 
-- **Framework:** Expo SDK 53 + Expo Router
+- **Framework:** Expo SDK 58 + Expo Router
 - **Language:** TypeScript
 - **Navigation:** Expo Router (file-based)
 - **UI:** React Native + Ionicons
